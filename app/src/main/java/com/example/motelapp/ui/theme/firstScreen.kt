@@ -9,6 +9,7 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -26,7 +27,7 @@ sealed class BottomNavItem(val label: String, val icon: ImageVector) {
 
 @Composable
 fun FirstScreen() {
-    var selectedItem by remember { mutableStateOf<BottomNavItem>(BottomNavItem.Home) }
+    var selectedIndex by rememberSaveable { mutableIntStateOf(0) }
     val items = listOf(
         BottomNavItem.Home,
         BottomNavItem.Search,
@@ -40,10 +41,10 @@ fun FirstScreen() {
             NavigationBar(
                 containerColor = Color(0xFF9E9E9E )
             ) {
-                items.forEach { item ->
+                items.forEachIndexed { index, item ->
                     NavigationBarItem(
-                        selected = selectedItem == item,
-                        onClick = { selectedItem = item },
+                        selected = selectedIndex == index,
+                        onClick = { selectedIndex = index },
                         icon = {
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                 Icon(imageVector = item.icon, contentDescription = item.label)
@@ -63,7 +64,7 @@ fun FirstScreen() {
             contentAlignment = Alignment.Center
         ) {
             Text(
-                text = "Selected: ${selectedItem.label}",
+                text = "Selected: ${items[selectedIndex].label}",
                 style = MaterialTheme.typography.headlineMedium
             )
         }
